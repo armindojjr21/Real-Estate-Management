@@ -1,0 +1,74 @@
+Specification: Condo Manager SaaS
+
+1. Dashboard & Property Overview (Manager Only)
+#The Interface: When a user with the MANAGER role logs in, 
+the index page should display a list of all Properties they manage.
+
+#Property Details: For each property, the page should show its name, 
+address, and the total number of Units associated with it.
+
+#Property Creation: Managers should be able to create a new property 
+via a form (name and address) without needing to access the Django Admin.
+
+#Visual Summary: The dashboard must display a summary for the current month: 
+"Total Expected Revenue" (sum of all active leases) vs. "Total Collected Revenue" (sum of payments marked as PAID).
+
+
+
+2. Unit Management (Manager Only)
+#Unit List: Clicking on a Property should lead to a "Units" page. 
+#This page must list every unit (e.g., "Flat 101", "House A") and its current status: Occupied or Vacant.
+
+#Dynamic Update: Managers should be able to toggle a unit's status between Occupied and Vacant.
+
+#Lease Assignment: Vacant units should have an "Assign Tenant" button that opens a form to create a new Lease, 
+requiring a selection of a user (Tenant), a monthly rent amount, and start/end dates.
+
+
+
+3. Monthly Invoices & Payment Submission (Tenant Only)
+#Tenant View: When a TENANT logs in, they should see their active lease details and a list of Monthly Invoices 
+(Payment objects) for their specific unit.
+
+#Proof of Payment: For any invoice with a PENDING status, the tenant must be able to upload an image or PDF 
+(e.g., M-Pesa screenshot or Bank receipt).
+
+#Single Page Update: Upon clicking "Submit Proof", the file should be uploaded via fetch() (JavaScript), 
+and the UI should update to show "Awaiting Confirmation" without a full page reload.
+
+
+
+4. Payment Validation (Manager Only - JavaScript Required)
+#Review Queue: The manager should have a page (or a section on the dashboard) showing all payments 
+where a proof_file exists but the status is still PENDING.
+
+#Approval/Rejection: For each pending payment, the manager must see two buttons: Confirm and Reject.
+
+#Clicking Confirm should update the payment status to PAID.
+
+#Clicking Reject should prompt for a reason (text area) and update the status to REJECTED.
+
+#Asynchronous Processing: These actions must be handled via JavaScript. The row for that payment should disappear 
+or update its badge color instantly upon clicking the buttons, providing a seamless "inbox-clearing" experience.
+
+
+
+5. Financial History (All Users)
+#Filtered View: Both Managers and Tenants should be able to view a history of all past payments.
+
+#In-Page Filtering: The user should be able to filter these records by month or year using a dropdown menu. 
+For Managers, this list should also be filterable by Tenant name or Unit number.
+
+
+
+
+Technical Constraints (CS50W Compliance)
+#Database Integrity: You must ensure that a Tenant cannot have a OneToOne relationship 
+with a lease if they are expected to have historical leases, 
+but for this project, a tenant can be restricted to one active lease at a time.
+
+#Security: If a Tenant tries to access a URL belonging to another tenant's payment 
+or a Manager's dashboard, the application must return a 403 Forbidden error.
+
+#Data Accuracy: All monetary values must be handled using DecimalField 
+to ensure precision in Meticais (MZN).

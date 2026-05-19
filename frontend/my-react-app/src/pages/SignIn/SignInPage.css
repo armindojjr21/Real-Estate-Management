@@ -1,0 +1,115 @@
+.signin-page {
+  font-family: "Poppins", Times, serif;
+  color: var(--black);
+  background: linear-gradient(
+    106.37deg,
+    #ffe1bc 29.63%,
+    #ffcfd1 51.55%,
+    #f3c6f1 90.85%
+  );
+  height: 100vh;
+  width: 100%;
+  display: flex;
+  gap: 0px;
+  align-items: center;
+}
+
+.hero {
+  padding: 1.5rem;
+
+  flex-basis: 55%;
+  height: 100vh;
+  background-image: url("https://www.eztec.com.br/wp-content/uploads/2024/04/100378-5-motivos-para-morar-em-um-condominio-clube-1-1024x671.jpg");
+  background-size: cover;
+  background-color: rgba(0, 0, 0, 0.55);
+  background-blend-mode: overlay;
+}
+
+.vertical-line {
+  width: 2.79px;
+  height: 100%;
+  background-color: #ccc;
+  margin: 0 auto;
+}
+
+.form-container {
+  flex-basis: auto;
+  margin: 0 auto;
+  padding: 1.5rem;
+  align-self: center;
+}
+
+.login-form {
+  width: 100%;
+  
+}
+
+.login-form .field {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Tablet and smaller screens */
+@media screen and (max-width: 1024px) {
+  .signin-page {
+    flex-direction: column;
+    height: auto;
+    min-height: 100vh;
+    padding: 2rem 1rem;
+    gap: 2rem;
+  }
+
+  .hero {
+    flex-basis: auto;
+    text-align: center;
+    padding: 1rem;
+  }
+
+  .vertical-line {
+    display: none;
+  }
+
+  .form-container {
+    flex-basis: auto;
+    padding: 1rem;
+    width: 100%;
+    max-width: 400px;
+  }
+}
+
+
+/* Mobile screens */
+@media screen and (max-width: 768px) {
+  .signin-page {
+    padding: 1rem;
+    gap: 1.5rem;
+  }
+
+  .hero h1 {
+    font-size: 1.5rem;
+  }
+
+  .form-container {
+    padding: 0.5rem;
+  }
+
+  .login-form {
+    padding: 24px;
+    max-width: 100%;
+  }
+}
+
+/* Small mobile screens */
+@media screen and (max-width: 480px) {
+  .signin-page {
+    padding: 0.5rem;
+  }
+
+  .hero {
+    padding: 0.5rem;
+  }
+
+  .login-form {
+    padding: 20px;
+  }
+}

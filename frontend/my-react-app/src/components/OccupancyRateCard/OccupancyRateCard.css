@@ -1,0 +1,224 @@
+.CompactOccupancyCard {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1.5rem;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  min-height: 200px;
+}
+
+.CompactOccupancyCard:hover {
+  transform: translateY(-5px);
+  box-shadow: 0px 15px 25px 0px rgba(0, 208, 132, 0.3) !important;
+}
+
+.occupancyHeader {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  color: white;
+}
+
+.occupancyTitle {
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  opacity: 0.9;
+}
+
+.occupancyPercentage {
+  font-size: 32px;
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+.occupancyStats {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.15);
+  padding: 1rem;
+  border-radius: 12px;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: white;
+  text-align: center;
+}
+
+.statLabel {
+  font-size: 12px;
+  opacity: 0.85;
+  margin-bottom: 0.3rem;
+}
+
+.statValue {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+/* Expanded Card */
+.ExpandedOccupancyCard {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  padding: 2rem;
+  border-radius: 20px;
+  z-index: 1000;
+  width: 90%;
+  max-width: 600px;
+  max-height: 85vh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  backdrop-filter: blur(10px);
+}
+
+.closingDiv {
+  display: flex;
+  justify-content: flex-end;
+  cursor: pointer;
+}
+
+.closingDiv svg {
+  color: white;
+  font-size: 24px;
+  cursor: pointer;
+  transition: transform 0.3s;
+}
+
+.closingDiv svg:hover {
+  transform: scale(1.2);
+}
+
+.expandedHeader {
+  text-align: center;
+  color: white;
+  margin-bottom: 1rem;
+}
+
+.expandedHeader h2 {
+  font-size: 24px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.chartContainer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.1);
+  padding: 1.5rem;
+  border-radius: 12px;
+}
+
+.expandedStats {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  background: rgba(255, 255, 255, 0.1);
+  padding: 1.5rem;
+  border-radius: 12px;
+}
+
+.statItem {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: white;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.statColor {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+
+.statColor.occupied {
+  background-color: #00d084;
+}
+
+.statColor.vacant {
+  background-color: #ff6b6b;
+}
+
+.statItem.highlight {
+  font-size: 16px;
+  font-weight: 700;
+  background: rgba(255, 255, 255, 0.2);
+  padding: 0.75rem;
+  border-radius: 8px;
+  justify-content: center;
+  border-left: 4px solid #00d084;
+}
+
+.refreshButton {
+  display: flex;
+  justify-content: center;
+}
+
+.refreshButton button {
+  background-color: white;
+  color: #00d084;
+  border: none;
+  padding: 0.75rem 1.5rem;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+  font-size: 14px;
+}
+
+.refreshButton button:hover {
+  transform: scale(1.05);
+  box-shadow: 0px 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.loading,
+.error {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  background: linear-gradient(180deg, #00d084 0%, #00c878 100%);
+  border-radius: 20px;
+  color: white;
+  font-weight: 600;
+  min-height: 200px;
+  box-shadow: 0px 10px 20px 0px rgba(0, 208, 132, 0.2);
+}
+
+.error {
+  background: linear-gradient(180deg, #ff6b6b 0%, #ff5252 100%);
+  box-shadow: 0px 10px 20px 0px rgba(255, 107, 107, 0.2);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .ExpandedOccupancyCard {
+    width: 95%;
+    padding: 1.5rem;
+  }
+
+  .occupancyStats {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .expandedHeader h2 {
+    font-size: 20px;
+  }
+
+  .occupancyPercentage {
+    font-size: 28px;
+  }
+}
